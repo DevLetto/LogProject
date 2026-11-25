@@ -1,7 +1,7 @@
 const mysql = require('mysql2/promise');
 
 
-async function connect(){
+async function connectToDataBase(){
     const connection = await mysql.createConnection({
         host: process.env.DB_HOST,
         port: process.env.DB_PORT,
@@ -15,9 +15,9 @@ async function connect(){
     return connection;
 }
 
-connect().catch((err) => {
+connectToDataBase().catch((err) => {
     console.error("Error connecting to mysql: ", err.message)
 })
 
 
-module.exports = connect;
+module.exports = connectToDataBase;
