@@ -15,9 +15,7 @@ async function connectToDataBase(){
     return connection;
 }
 
-connectToDataBase().catch((err) => {
-    console.error("Error connecting to mysql: ", err.message)
-})
+
 
 
 module.exports = connectToDataBase;
