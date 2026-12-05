@@ -8,10 +8,13 @@ const express = require('express');
 const app = express();
 const port = 8080;
 
-// const routes = require('./routes')
+
+const routes = require('../main/routes/assetsRoutes');
 
 app.use(express.json());
 
 app.use(cors());
 
 app.listen(port, () => console.log(`Server is runnig on ${port}`));
+
+app.use("/assets", routes)
