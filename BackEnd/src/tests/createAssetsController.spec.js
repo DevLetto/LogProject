@@ -16,7 +16,7 @@ describe("Create Asset Controller", () => {
               nome: "test",
               descricao: "description test",
               preco: 10,
-              categoria: "",
+              idcategoria: null,
               status: "ATIVO"
             }
         }
@@ -35,11 +35,24 @@ describe("Create Asset Controller", () => {
 
         await createAssetController(req, res)
 
-        expect(createAsset).toHaveBeenCalledWith(201)
+        expect(createAsset).toHaveBeenCalledWith(req.body)
+
+        expect(res.status).toHaveBeenCalledWith(201)
 
         expect(res.json).toHaveBeenCalledWith({
-            id:1,
-            ...req.body
+            "message": "Asset created successfully"
         })
+    })
+
+    it("Shoud fail creating asset", async () => {
+
+        expect(createAsset).toHaveBeenCalledWith(req.body)
+        
+        expect(res.status).toHaveBeenCalledWith(500)
+
+        expect(res.json).toHaveBeenCalledWith({
+            "error":"Failed to create asset"
+        })
+    
     })
 })
