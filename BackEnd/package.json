@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "src/index.js",
   "scripts": {
-    "test": "jest  --passWithNoTests ",
+    "test": "jest  --passWithNoTests --coverage",
     "dev": "nodemon src/main/index.js"
   },
   "dependencies": {

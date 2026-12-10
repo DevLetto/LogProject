@@ -46,6 +46,27 @@ describe("Create Asset Controller", () => {
 
     it("Shoud fail creating asset", async () => {
 
+        const req = {
+            body : {
+              nome: "test",
+              descricao: "description test",
+              preco: 10,
+              idcategoria: null,
+              status: "ATIVO"
+            }
+        }
+
+        const res = {
+            //Mock
+            status: jest.fn().mockReturnThis(),
+            json: jest.fn()
+
+        }
+
+        createAsset.mockRejectedValue(new Error("Error in createAssetController"))
+
+        await createAssetController(req, res)
+
         expect(createAsset).toHaveBeenCalledWith(req.body)
         
         expect(res.status).toHaveBeenCalledWith(500)
