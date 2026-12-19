@@ -9,6 +9,12 @@ jest.mock('../main/service/createAsset.js')
 
 //recebe dois parametros, uma string e uma funçaõ de callback
 describe("Create Asset Controller", () => {
+
+    //Esvazia o mock espiao de cada teste   
+    beforeEach(() => {
+    jest.clearAllMocks();
+    });
+
     //tbm recebe uma string e uma func de callback 
     it("Should Create Asset successfully", async () => {
         const req = {
@@ -76,4 +82,27 @@ describe("Create Asset Controller", () => {
         })
     
     })
+
+    it("Should fail if name is empty", async () => {
+        const req = {
+            body: {
+                nome: "",
+                descricao: "noDesc",
+                preco: 0,
+                idcategoria: null,
+                status: "ATIVO"
+            }
+        }
+
+        const res = {
+            status: jest.fn().mockReturnThis(),
+            json: jest.fn()
+        }
+
+        await createAssetController(req, res)
+
+        expect(res.status).toHaveBeenCalledWith(400)
+
+        expect(createAsset).not.toHaveBeenCalled();
+    })  
 })
